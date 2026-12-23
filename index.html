@@ -6,76 +6,89 @@
 <title>გაცვალე — Swap</title>
 <meta name="description" content="გაცვალე ნივთები ადამიანებს შორის, ფულის გარეშე.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--panel:light-dark(#f2f4ff,#1a1f36);--ink:light-dark(#111427,#eef0ff);--mut:light-dark(#5b6080,#a3a8c8);--blue:#2b44ff;--coral:#ff5a3c;--sun:#ffd23f;--line:light-dark(#dde1f5,#2b3150)}
+:root{color-scheme:light;--bg:#e6edee;--card:#f8fbfb;--ink:#12292d;--mut:#4f686d;--line:#c6d4d6;--tint:#d8e4e5;--navy:#1c3338;--deep:#2c5a60;--lake:#2a7461;--lake2:#33856f;--mint:#7db5ad;--sun:#f5a623;--head:#1c3338;--r:16px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d181b;--card:#142428;--ink:#e3eeee;--mut:#93abaf;--line:#284246;--tint:#1b3236;--navy:#16403c;--deep:#2b6a62;--lake:#2b7d68;--lake2:#35907a;--head:#e3eeee}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans','Noto Sans Georgian',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque','Noto Sans Georgian',sans-serif;font-weight:700;letter-spacing:-.025em;color:var(--head)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:600;transition:transform .15s,background .15s,box-shadow .15s}
 button:disabled{opacity:.5;cursor:default}
-input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lake);box-shadow:0 0 0 3px color-mix(in srgb,var(--lake) 22%,transparent)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.75}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.pri{background:var(--coral);color:#fff}.sec{background:var(--panel);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.pri{background:var(--lake);color:#fff}.pri:hover:not(:disabled){background:var(--lake2);transform:translateY(-1px);box-shadow:0 6px 16px -8px var(--lake)}
+.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}.sec:hover{background:var(--tint)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid color-mix(in srgb,var(--mint) 22%,transparent)}
 header .wrap{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap;padding-block:8px}
-.logo{font-weight:800;font-size:22px;margin-inline-end:auto;display:flex;align-items:center;gap:8px;background:none;color:#fff;padding:0}
-.logo svg{width:30px;height:30px}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button,.hb{background:rgba(255,255,255,.14);color:#fff;position:relative}
-nav button.on{background:#fff;color:var(--blue)}
-.badge{position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.logo{font:700 22px 'Bricolage Grotesque','Noto Sans Georgian',sans-serif;letter-spacing:-.02em;margin-inline-end:auto;display:flex;align-items:center;gap:10px;background:none;color:#fff;padding:0}
+.logo svg{width:32px;height:32px;flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:rgba(255,255,255,.82);position:relative;min-height:40px;padding:0 14px}
+nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+nav button.on{background:rgba(125,181,173,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(125,181,173,.5)}
+.hb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);min-height:40px;padding:0 14px}
+.hb:hover{background:rgba(255,255,255,.12)}
+.icon{width:40px;padding:0;display:grid;place-items:center}.icon svg{width:18px;height:18px}
+.badge{position:absolute;top:-3px;right:-3px;background:var(--sun);color:#1c3338;border-radius:99px;font-size:12px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
 .tools{display:flex;gap:6px;align-items:center}
+@media(max-width:640px){header .wrap{gap:6px}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;padding:0 6px;font-size:14px}}
 
-.hero{background:var(--blue);color:#fff;padding:28px 0 36px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 8px;max-width:16ch}
-.hero p{margin:0 0 20px;opacity:.85;max-width:52ch}
-.hero .art{position:absolute;right:-30px;top:10px;width:min(42vw,420px);pointer-events:none}
-.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:760px;position:relative}
-.filters input,.filters select{background:#fff;color:#111;border:0}
-@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.hero .art{opacity:.25}}
+.hero{background:linear-gradient(180deg,var(--navy),var(--deep));color:#fff;padding:36px 0 44px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;max-width:15ch;color:#fff}
+.hero p{margin:0 0 22px;color:rgba(255,255,255,.8);max-width:50ch}
+.hero .art{position:absolute;right:-20px;bottom:-10px;width:min(44vw,440px);pointer-events:none}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:760px;position:relative;background:rgba(255,255,255,.1);padding:8px;border-radius:18px;backdrop-filter:blur(6px)}
+.filters input,.filters select{background:#f8fbfb;color:#12292d;border:0}
+@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.hero .art{opacity:.22}}
 
-main{padding:24px 0 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
-.card{background:var(--panel);border-radius:18px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column;font-weight:400}
-.pic{aspect-ratio:4/3;width:100%;display:grid;place-items:center;font-size:56px;font-weight:800;color:#fff;object-fit:cover}
-.card .b{padding:12px 14px 14px;display:grid;gap:4px}
+main{padding:28px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column;font-weight:400;min-height:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(18,41,45,.45);border-color:var(--mint)}
+.pic{aspect-ratio:4/3;width:100%;display:grid;place-items:center;font:700 56px 'Bricolage Grotesque','Noto Sans Georgian',sans-serif;color:#fff;object-fit:cover;background:var(--tint)}
+.card .b{padding:12px 14px 14px;display:grid;gap:6px}
 .card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mut)}
-.want{font-size:14px;overflow-wrap:anywhere}.want b{color:var(--coral)}
-.done{position:relative}.done::after{content:attr(data-l);position:absolute;top:10px;left:10px;background:#111;color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
-.empty{padding:40px 0;color:var(--mut);text-align:center}
-h2{font-size:28px;line-height:1.1;margin:0 0 16px}
-.form{display:grid;gap:12px;max-width:620px}
-.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.want{font-size:14px;overflow-wrap:anywhere;color:var(--mut)}.want b{color:var(--lake);font-weight:600}
+:root[data-theme=dark] .want b{color:#5cc2a8}
+.done{position:relative}.done::after{content:attr(data-l);position:absolute;top:10px;left:10px;background:var(--sun);color:#1c3338;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.empty{padding:48px 0;color:var(--mut);text-align:center}
+h2{font-size:30px;line-height:1.1;margin:0 0 18px}
+.form{display:grid;gap:14px;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.err{color:var(--coral);font-size:14px;min-height:1em}
-.ok{color:var(--blue);font-size:14px}
+.err{color:#b83a3a;font-size:14px;min-height:1em}
+.ok{color:var(--lake);font-size:14px}
 
-.modal{position:fixed;inset:0;background:rgba(8,10,25,.6);display:none;place-items:center;z-index:9;padding:12px}
+.modal{position:fixed;inset:0;background:rgba(7,15,16,.62);display:none;place-items:center;z-index:9;padding:12px}
 .modal.open{display:grid}
-.sheet{background:var(--bg);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sheet{background:var(--card);border-radius:20px;max-width:780px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .sheet.one{grid-template-columns:minmax(0,1fr);max-width:420px}
-.sheet .pic{aspect-ratio:auto;height:100%;min-height:240px;font-size:90px}
-.sheet .b{padding:20px;display:grid;gap:10px;align-content:start}
-.sheet h3{font-size:24px;margin:0;line-height:1.2;overflow-wrap:anywhere}
-.x{justify-self:end;background:var(--panel);width:44px;padding:0}
-.tabs{display:flex;gap:6px}.tabs button{flex:1}.tabs .on{background:var(--blue);color:#fff}
+.sheet.one .form{border:0;padding:0;background:none}
+.sheet .pic{aspect-ratio:auto;height:100%;min-height:260px;font-size:90px}
+.sheet .b{padding:22px;display:grid;gap:12px;align-content:start}
+.sheet h3{font-size:26px;margin:0;line-height:1.15;overflow-wrap:anywhere}
+.x{justify-self:end;background:var(--tint);width:40px;min-height:40px;padding:0}
+.tabs{display:flex;gap:4px;background:var(--tint);padding:4px;border-radius:999px}.tabs button{flex:1;min-height:40px;background:none;border:0}.tabs .on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 @media(max-width:640px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .pic{min-height:200px}}
 
-.chat{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;min-height:60vh}
+.chat{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:16px;min-height:60vh}
 .threads{display:grid;gap:8px;align-content:start}
-.th{background:var(--panel);text-align:start;padding:10px 12px;font-weight:400;display:grid;gap:2px}
-.th.on{outline:2px solid var(--blue)}
-.th b{font-weight:600}.th .new{color:var(--coral);font-weight:800}
-.conv{background:var(--panel);border-radius:18px;display:flex;flex-direction:column;min-height:420px}
+.th{background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:start;padding:10px 14px;font-weight:400;display:grid;gap:2px}
+.th.on{border-color:var(--lake);box-shadow:inset 3px 0 0 var(--lake)}
+.th b{font-weight:600}.th .new{color:var(--sun);font-weight:800}
+.conv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:440px}
 .conv .top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:55vh}
-.m{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere;white-space:pre-line}
-.m.me{align-self:flex-end;background:var(--blue);color:#fff}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:55vh;background:var(--bg)}
+.m{max-width:78%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
+.m.me{align-self:flex-end;background:var(--lake);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
 .m small{display:block;font-size:12px;opacity:.7}
 .send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 @media(max-width:700px){.chat{grid-template-columns:minmax(0,1fr)}}
@@ -83,18 +96,20 @@ h2{font-size:28px;line-height:1.1;margin:0 0 16px}
 </head>
 <body>
 <header><div class="wrap">
-  <button class="logo" id="home" aria-label="home"><svg viewBox="0 0 32 32" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M6 11h18l-5-5M26 21H8l5 5"/></svg><span id="brand">გაცვალე</span></button>
+  <button class="logo" id="home" aria-label="home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2a7461"/><path d="M8 13h14l-4-4M24 19H10l4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="brand">გაცვალე</span></button>
   <nav id="nav"></nav>
-  <div class="tools"><button id="acct" class="hb"></button><button id="lang" class="hb">EN</button></div>
+  <div class="tools"><button id="acct" class="hb"></button><button id="theme" class="hb icon" aria-label="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button><button id="lang" class="hb">EN</button></div>
 </div></header>
 
 <section class="hero" id="hero">
-  <svg class="art" viewBox="0 0 400 300" aria-hidden="true">
-    <rect x="40" y="60" width="140" height="150" rx="18" fill="#ffd23f" transform="rotate(-8 110 135)"/>
-    <rect x="210" y="90" width="150" height="140" rx="18" fill="#ff5a3c" transform="rotate(7 285 160)"/>
-    <path d="M150 40c60-30 130-20 170 30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M300 52l22 20-28 6" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M250 270c-60 25-130 15-170-30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M98 258l-22-20 28-6" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="110" cy="130" r="30" fill="#2b44ff"/><rect x="250" y="130" width="70" height="50" rx="8" fill="#fff"/>
+  <svg class="art" viewBox="0 0 440 300" aria-hidden="true">
+    <path d="M0 250c40-14 80-14 120 0s80 14 120 0 80-14 120 0 60 12 80 6V300H0Z" fill="#7db5ad" opacity=".18"/>
+    <rect x="60" y="70" width="140" height="140" rx="22" fill="#f8fbfb" transform="rotate(-8 130 140)"/>
+    <rect x="92" y="104" width="76" height="56" rx="10" fill="#7db5ad" transform="rotate(-8 130 140)"/>
+    <rect x="240" y="96" width="140" height="140" rx="22" fill="#f5a623" transform="rotate(7 310 166)"/>
+    <circle cx="310" cy="160" r="30" fill="#1c3338" opacity=".85"/>
+    <path d="M170 46c50-26 110-22 150 18" stroke="#7db5ad" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M300 52l22 14-25 9" stroke="#7db5ad" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M280 272c-50 20-112 14-150-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/><path d="M146 266l-20-15 26-6" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
   </svg>
   <div class="wrap">
     <h1 id="h1">გაცვალე ის, რაც აღარ გჭირდება</h1>
@@ -124,9 +139,11 @@ cities:{tbilisi:'თბილისი',batumi:'ბათუმი',kutaisi:'ქ
 en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'All categories',allcity:'All cities',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',
 cats:{books:'Books',clothes:'Clothes',electronics:'Electronics',home:'Home',kids:'Kids',sport:'Sport',other:'Other'},
 cities:{tbilisi:'Tbilisi',batumi:'Batumi',kutaisi:'Kutaisi',poti:'Poti',rustavi:'Rustavi',other:'Other'}}};
-const COLORS=['#2b44ff','#ff5a3c','#e0a800','#7a3cff','#00a3a3','#d6336c'];
+const COLORS=['#2a7461','#2c5a60','#7db5ad','#1c3338','#33856f','#c98a1a'];
 
 let lang='ka';try{lang=localStorage.getItem('gacvale-lang')||'ka'}catch(e){}
+let theme='light';try{theme=localStorage.getItem('gacvale-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+document.documentElement.dataset.theme=theme;
 const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fcity:''};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -246,7 +263,7 @@ function openItem(id){
   const existing=S.chats.find(c=>c.item_id===id&&c.a===me());
   $('sheet').className='sheet';
   $('sheet').innerHTML=`${pic(it)}<div class="b"><button class="x" id="close" aria-label="close">✕</button><h3>${esc(it.title)}</h3>
-  ${it.done?`<div><b style="color:var(--coral)">${t('exchanged')}</b></div>`:''}
+  ${it.done?`<div><b style="color:#c98a1a">${t('exchanged')}</b></div>`:''}
   <div class="meta">${t('cats')[it.cat]||''} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
   <p style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${esc(it.descr)}</p>
   <div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div>
@@ -306,6 +323,7 @@ document.addEventListener('click',e=>{
   if(e.target===$('modal'))closeM();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('gacvale-theme',theme)}catch(e){}};
 $('home').onclick=()=>{S.view='browse';render()};
 $('lang').onclick=()=>{lang=lang==='ka'?'en':'ka';try{localStorage.setItem('gacvale-lang',lang)}catch(e){}render()};
 $('acct').onclick=async()=>{if(S.user){await sb.auth.signOut()}else authBox()};
