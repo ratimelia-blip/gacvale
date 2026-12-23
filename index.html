@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>გაცვალე — Swap</title>
+<meta name="description" content="გაცვალე ნივთები ადამიანებს შორის, ფულის გარეშე.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--panel:light-dark(#f2f4ff,#1a1f36);--ink:light-dark(#111427,#eef0ff);--mut:light-dark(#5b6080,#a3a8c8);--blue:#2b44ff;--coral:#ff5a3c;--sun:#ffd23f;--line:light-dark(#dde1f5,#2b3150)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.pri{background:var(--coral);color:#fff}.sec{background:var(--panel);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-weight:800;font-size:22px;margin-inline-end:auto;display:flex;align-items:center;gap:8px;background:none;color:#fff;padding:0}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.hb{background:rgba(255,255,255,.14);color:#fff;position:relative}
+nav button.on{background:#fff;color:var(--blue)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.tools{display:flex;gap:6px;align-items:center}
+
+.hero{background:var(--blue);color:#fff;padding:28px 0 36px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 8px;max-width:16ch}
+.hero p{margin:0 0 20px;opacity:.85;max-width:52ch}
+.hero .art{position:absolute;right:-30px;top:10px;width:min(42vw,420px);pointer-events:none}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:760px;position:relative}
+.filters input,.filters select{background:#fff;color:#111;border:0}
+@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}.hero .art{opacity:.25}}
+
+main{padding:24px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:18px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column;font-weight:400}
+.pic{aspect-ratio:4/3;width:100%;display:grid;place-items:center;font-size:56px;font-weight:800;color:#fff;object-fit:cover}
+.card .b{padding:12px 14px 14px;display:grid;gap:4px}
+.card h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mut)}
+.want{font-size:14px;overflow-wrap:anywhere}.want b{color:var(--coral)}
+.done{position:relative}.done::after{content:attr(data-l);position:absolute;top:10px;left:10px;background:#111;color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+h2{font-size:28px;line-height:1.1;margin:0 0 16px}
+.form{display:grid;gap:12px;max-width:620px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:var(--coral);font-size:14px;min-height:1em}
+.ok{color:var(--blue);font-size:14px}
+
+.modal{position:fixed;inset:0;background:rgba(8,10,25,.6);display:none;place-items:center;z-index:9;padding:12px}
+.modal.open{display:grid}
+.sheet{background:var(--bg);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sheet.one{grid-template-columns:minmax(0,1fr);max-width:420px}
+.sheet .pic{aspect-ratio:auto;height:100%;min-height:240px;font-size:90px}
+.sheet .b{padding:20px;display:grid;gap:10px;align-content:start}
+.sheet h3{font-size:24px;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.x{justify-self:end;background:var(--panel);width:44px;padding:0}
+.tabs{display:flex;gap:6px}.tabs button{flex:1}.tabs .on{background:var(--blue);color:#fff}
+@media(max-width:640px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .pic{min-height:200px}}
+
+.chat{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;min-height:60vh}
+.threads{display:grid;gap:8px;align-content:start}
+.th{background:var(--panel);text-align:start;padding:10px 12px;font-weight:400;display:grid;gap:2px}
+.th.on{outline:2px solid var(--blue)}
+.th b{font-weight:600}.th .new{color:var(--coral);font-weight:800}
+.conv{background:var(--panel);border-radius:18px;display:flex;flex-direction:column;min-height:420px}
+.conv .top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:55vh}
+.m{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere;white-space:pre-line}
+.m.me{align-self:flex-end;background:var(--blue);color:#fff}
+.m small{display:block;font-size:12px;opacity:.7}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+@media(max-width:700px){.chat{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <button class="logo" id="home" aria-label="home"><svg viewBox="0 0 32 32" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M6 11h18l-5-5M26 21H8l5 5"/></svg><span id="brand">გაცვალე</span></button>
+  <nav id="nav"></nav>
+  <div class="tools"><button id="acct" class="hb"></button><button id="lang" class="hb">EN</button></div>
+</div></header>
+
+<section class="hero" id="hero">
+  <svg class="art" viewBox="0 0 400 300" aria-hidden="true">
+    <rect x="40" y="60" width="140" height="150" rx="18" fill="#ffd23f" transform="rotate(-8 110 135)"/>
+    <rect x="210" y="90" width="150" height="140" rx="18" fill="#ff5a3c" transform="rotate(7 285 160)"/>
+    <path d="M150 40c60-30 130-20 170 30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M300 52l22 20-28 6" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M250 270c-60 25-130 15-170-30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M98 258l-22-20 28-6" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="110" cy="130" r="30" fill="#2b44ff"/><rect x="250" y="130" width="70" height="50" rx="8" fill="#fff"/>
+  </svg>
+  <div class="wrap">
+    <h1 id="h1">გაცვალე ის, რაც აღარ გჭირდება</h1>
+    <p id="sub">ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="ძებნა..." autocomplete="off">
+      <select id="fcat"></select>
+      <select id="fcity"></select>
+    </div>
+  </div>
+</section>
+
+<main><div class="wrap" id="view"><p class="empty">...</p></div></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://fakabygaxpgwixuafyfk.supabase.co';
+const SB_KEY='sb_publishable_DvBk-C4FklrPLRMbWWzoXQ_KRVly1AX';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+
+const T={
+ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'ყველა კატეგორია',allcity:'ყველა ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'მიწერა',
+cats:{books:'წიგნები',clothes:'ტანსაცმელი',electronics:'ელექტრონიკა',home:'სახლი',kids:'ბავშვები',sport:'სპორტი',other:'სხვა'},
+cities:{tbilisi:'თბილისი',batumi:'ბათუმი',kutaisi:'ქუთაისი',poti:'ფოთი',rustavi:'რუსთავი',other:'სხვა'}},
+en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'All categories',allcity:'All cities',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',
+cats:{books:'Books',clothes:'Clothes',electronics:'Electronics',home:'Home',kids:'Kids',sport:'Sport',other:'Other'},
+cities:{tbilisi:'Tbilisi',batumi:'Batumi',kutaisi:'Kutaisi',poti:'Poti',rustavi:'Rustavi',other:'Other'}}};
+const COLORS=['#2b44ff','#ff5a3c','#e0a800','#7a3cff','#00a3a3','#d6336c'];
+
+let lang='ka';try{lang=localStorage.getItem('gacvale-lang')||'ka'}catch(e){}
+const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fcity:''};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>T[lang][k];
+const me=()=>S.user?.id;
+const ago=d=>{const ms=new Date(d).getTime(),m=Math.max(0,Math.round((Date.now()-ms)/6e4));if(m<60)return lang==='ka'?m+' წთ':m+' min';const h=Math.round(m/60);if(h<48)return lang==='ka'?h+' სთ':h+' h';return new Date(ms).toLocaleDateString(lang==='ka'?'ka-GE':'en-GB')};
+const pic=(it,cls='pic')=>it.img?`<img class="${cls}" src="${esc(it.img)}" alt="" loading="lazy">`:`<div class="${cls}" style="background:${COLORS[[...it.id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length]}" aria-hidden="true">${esc((it.title||'').replace(/^[„"]/,'').charAt(0).toUpperCase())}</div>`;
+const lastRead=c=>S.reads[c.id]||0;
+const isNew=c=>S.msgs.some(m=>m.chat_id===c.id&&m.sender!==me()&&new Date(m.created_at).getTime()>lastRead(c));
+const unread=()=>S.chats.filter(isNew).length;
+const otherName=c=>c.a===me()?c.pb?.name:c.pa?.name;
+const fail=e=>{console.error(e);return t('fail')+(e?.message||e)};
+
+function chrome(){
+  document.documentElement.lang=lang;
+  for(const k of['brand','h1','sub'])$(k).textContent=t(k);
+  $('q').placeholder=t('q');$('lang').textContent=lang==='ka'?'EN':'KA';
+  $('fcat').innerHTML=`<option value="">${t('allcat')}</option>`+Object.entries(t('cats')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('fcity').innerHTML=`<option value="">${t('allcity')}</option>`+Object.entries(t('cities')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('fcat').value=S.fcat;$('fcity').value=S.fcity;
+  $('acct').textContent=S.user?t('logout'):t('login');
+  const n=unread();
+  $('nav').innerHTML=[['browse',t('browse')],['add',t('add')],['chats',t('chats')+(n?`<span class="badge">${n}</span>`:'')],['mine',t('mine')]].map(([v,l])=>`<button data-v="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('');
+  $('hero').style.display=S.view==='browse'?'':'none';
+}
+function cards(list){
+  if(!list.length)return `<p class="empty">${t('none')}</p>`;
+  return `<div class="grid">${list.map(it=>`<button class="card${it.done?' done':''}" data-l="${t('exchanged')}" data-open="${esc(it.id)}">${pic(it)}<div class="b"><h3>${esc(it.title)}</h3><div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div><div class="meta">${t('cities')[it.city]||''} · ${esc(it.profiles?.name||'')} · ${ago(it.created_at)}</div></div></button>`).join('')}</div>`;
+}
+function vBrowse(){
+  const q=S.q.toLowerCase().trim();
+  return cards(S.items.filter(i=>!q||[i.title,i.descr,i.want].join(' ').toLowerCase().includes(q)));
+}
+function vMine(){return `<h2>${t('mine')}</h2>`+(S.mine.length?cards(S.mine):`<p class="empty">${t('noitems')}</p>`)}
+function vAdd(){
+  if(!S.user)return `<p class="empty">${t('needlogin')}</p>`;
+  return `<h2>${t('addt')}</h2><form class="form" id="addf">
+  <label>${t('title')}<input id="f-title" maxlength="80" required></label>
+  <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600"></textarea></label>
+  <div class="row2"><label>${t('cat')}<select id="f-cat">${Object.entries(t('cats')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  <label>${t('city')}<select id="f-city">${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
+  <label>${t('wantf')}<input id="f-want" maxlength="80"></label>
+  <label>${t('photo')}<input id="f-img" type="file" accept="image/*"></label>
+  <div id="prev"></div><div class="err" id="ferr"></div>
+  <button class="pri" type="submit" id="fsave">${t('save')}</button></form>`;
+}
+function vChats(){
+  if(!S.user)return `<p class="empty">${t('needlogin')}</p>`;
+  const list=[...S.chats].sort((a,b)=>lastMsgT(b)-lastMsgT(a));
+  if(!list.length)return `<h2>${t('chats')}</h2><p class="empty">${t('nochat')}</p>`;
+  if(!list.some(c=>c.id===S.chat))S.chat=innerWidth>700?list[0].id:null;
+  const c=list.find(c=>c.id===S.chat);
+  if(c)markRead(c);
+  const msgs=c?S.msgs.filter(m=>m.chat_id===c.id):[];
+  return `<h2>${t('chats')}</h2><div class="chat"><div class="threads">${list.map(x=>{const last=S.msgs.filter(m=>m.chat_id===x.id).at(-1);return `<button class="th${x.id===S.chat?' on':''}" data-chat="${esc(x.id)}"><b>${esc(otherName(x)||'?')}${x.id!==S.chat&&isNew(x)?' <span class="new">•</span>':''}</b><span class="meta">${esc(x.items?.title||'—')}</span><span class="meta">${esc((last?.text||'').slice(0,50))}</span></button>`}).join('')}</div>
+  <div class="conv">${c?`<div class="top"><b>${esc(otherName(c)||'?')}</b><span class="meta">· ${esc(c.items?.title||'—')}</span>${c.items?`<button class="sec" data-open="${esc(c.item_id)}" style="margin-inline-start:auto;min-height:36px">→</button>`:''}</div>
+  <div class="msgs" id="msgs">${msgs.map(m=>`<div class="m${m.sender===me()?' me':''}">${esc(m.text)}<small>${ago(m.created_at)}</small></div>`).join('')}</div>
+  <form class="send" id="sendf"><input id="mtext" placeholder="${t('msg')}" maxlength="1000" autocomplete="off"><button class="pri" type="submit">${t('send')}</button></form>`:`<p class="empty">${t('pick')}</p>`}</div></div>`;
+}
+const lastMsgT=c=>{const l=S.msgs.filter(m=>m.chat_id===c.id).at(-1);return new Date(l?.created_at||c.created_at).getTime()};
+function render(){
+  chrome();
+  const draft=$('mtext')?.value;
+  $('view').innerHTML={browse:vBrowse,add:vAdd,chats:vChats,mine:vMine}[S.view]();
+  if(draft&&$('mtext'))$('mtext').value=draft;
+  const m=$('msgs');if(m)m.scrollTop=m.scrollHeight;
+}
+
+async function loadItems(){
+  let q=sb.from('items').select('*,profiles(name)').eq('done',false).order('created_at',{ascending:false}).limit(200);
+  if(S.fcat)q=q.eq('cat',S.fcat);if(S.fcity)q=q.eq('city',S.fcity);
+  const {data,error}=await q;
+  if(error){$('view').innerHTML=`<p class="empty">${esc(fail(error))}</p>`;return}
+  S.items=data;render();
+}
+async function loadMine(){
+  if(!S.user){S.mine=[];return}
+  const {data}=await sb.from('items').select('*,profiles(name)').eq('owner',me()).order('created_at',{ascending:false});
+  S.mine=data||[];
+}
+async function loadChats(){
+  if(!S.user){S.chats=[];S.msgs=[];S.reads={};return}
+  const {data:chats}=await sb.from('chats').select('id,item_id,a,b,created_at,items(id,title,done),pa:profiles!chats_a_fkey(name),pb:profiles!chats_b_fkey(name)');
+  S.chats=chats||[];
+  const ids=S.chats.map(c=>c.id);
+  if(ids.length){
+    const {data:msgs}=await sb.from('messages').select('*').in('chat_id',ids).order('created_at').limit(2000);
+    S.msgs=msgs||[];
+    const {data:reads}=await sb.from('chat_reads').select('chat_id,read_at');
+    S.reads=Object.fromEntries((reads||[]).map(r=>[r.chat_id,new Date(r.read_at).getTime()]));
+  }else{S.msgs=[];S.reads={}}
+}
+function markRead(c){
+  const last=lastMsgT(c);
+  if(lastRead(c)>=last)return;
+  S.reads[c.id]=Date.now();
+  sb.from('chat_reads').upsert({chat_id:c.id,user_id:me(),read_at:new Date().toISOString()}).then(({error})=>error&&console.error(error));
+}
+let channel=null;
+function listen(){
+  if(channel){sb.removeChannel(channel);channel=null}
+  if(!S.user)return;
+  channel=sb.channel('msgs').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{
+    const m=p.new;if(S.msgs.some(x=>x.id===m.id))return;
+    if(!S.chats.some(c=>c.id===m.chat_id))await loadChats();else S.msgs.push(m);
+    if(S.view==='chats')render();else chrome();
+  }).subscribe();
+}
+async function onUser(u){
+  S.user=u;await Promise.all([loadMine(),loadChats()]);listen();render();
+}
+
+function openItem(id){
+  const it=[...S.items,...S.mine].find(i=>i.id===id);
+  if(!it){sb.from('items').select('*,profiles(name)').eq('id',id).maybeSingle().then(({data})=>{if(data){S.items.push(data);openItem(id)}});return}
+  const own=it.owner===me(),my=S.mine.filter(i=>!i.done);
+  const existing=S.chats.find(c=>c.item_id===id&&c.a===me());
+  $('sheet').className='sheet';
+  $('sheet').innerHTML=`${pic(it)}<div class="b"><button class="x" id="close" aria-label="close">✕</button><h3>${esc(it.title)}</h3>
+  ${it.done?`<div><b style="color:var(--coral)">${t('exchanged')}</b></div>`:''}
+  <div class="meta">${t('cats')[it.cat]||''} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
+  <p style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${esc(it.descr)}</p>
+  <div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div>
+  ${own?`<div class="meta">${t('yours')}</div><button class="pri" id="done">${it.done?t('reopen'):t('markdone')}</button><button class="sec" id="del">${t('del')}</button>`:
+  existing?`<button class="pri" id="gochat">${t('go')}</button>`:
+  it.done?'':`<label class="meta" style="display:grid;gap:4px">${t('myitem')}<select id="offerSel"><option value="">${t('noitem')}</option>${my.map(i=>`<option value="${esc(i.id)}">${esc(i.title)}</option>`).join('')}</select></label><button class="pri" id="offer">${t('offer')}</button>`}
+  <div class="err" id="merr"></div></div>`;
+  $('modal').classList.add('open');
+  $('close').onclick=closeM;
+  if($('gochat'))$('gochat').onclick=()=>{S.chat=existing.id;S.view='chats';closeM();render()};
+  if($('done'))$('done').onclick=async e=>{e.target.disabled=true;const {error}=await sb.from('items').update({done:!it.done}).eq('id',id);if(error){$('merr').textContent=fail(error);e.target.disabled=false;return}closeM();await loadMine();loadItems()};
+  if($('del'))$('del').onclick=async e=>{
+    const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');b.className='pri';return}
+    b.disabled=true;
+    const {error}=await sb.from('items').delete().eq('id',id);
+    if(error){$('merr').textContent=fail(error);b.disabled=false;return}
+    const path=it.img&&it.img.split('/storage/v1/object/public/items/')[1];
+    if(path)sb.storage.from('items').remove([decodeURIComponent(path)]);
+    closeM();await Promise.all([loadMine(),loadChats()]);loadItems();
+  };
+  if($('offer'))$('offer').onclick=async e=>{
+    if(!S.user){closeM();authBox();return}
+    e.target.disabled=true;
+    let txt=t('hello').replace('{t}',it.title);
+    const o=S.mine.find(i=>i.id===$('offerSel').value);if(o)txt+=' '+t('offerm').replace('{t}',o.title);
+    const {data:c,error}=await sb.from('chats').insert({item_id:id,b:it.owner}).select('id').single();
+    if(error){$('merr').textContent=fail(error);e.target.disabled=false;return}
+    const r=await sb.from('messages').insert({chat_id:c.id,text:txt});
+    if(r.error){$('merr').textContent=fail(r.error);e.target.disabled=false;return}
+    await loadChats();S.chat=c.id;S.view='chats';closeM();render();
+  };
+}
+function closeM(){$('modal').classList.remove('open')}
+
+function authBox(mode='login'){
+  $('sheet').className='sheet one';
+  $('sheet').innerHTML=`<div class="b"><button class="x" id="close" aria-label="close">✕</button>
+  <div class="tabs"><button type="button" data-mode="login" class="${mode==='login'?'on':'sec'}">${t('login')}</button><button type="button" data-mode="signup" class="${mode==='signup'?'on':'sec'}">${t('signup')}</button></div>
+  <form class="form" id="authf">
+  ${mode==='signup'?`<label>${t('name')}<input id="a-name" maxlength="40" required autocomplete="nickname"></label>`:''}
+  <label>${t('email')}<input id="a-email" type="email" required autocomplete="email"></label>
+  <label>${t('pass')}<input id="a-pass" type="password" minlength="6" required autocomplete="${mode==='signup'?'new-password':'current-password'}"></label>
+  <div class="err" id="aerr"></div>
+  <button class="pri" type="submit" id="asub" data-mode="${mode}">${mode==='signup'?t('signup'):t('login')}</button></form></div>`;
+  $('modal').classList.add('open');
+  $('close').onclick=closeM;
+  $('sheet').querySelectorAll('[data-mode]').forEach(b=>b.type==='button'&&(b.onclick=()=>authBox(b.dataset.mode)));
+}
+
+function resize(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.8)};im.src=u})}
+let photo=null;
+
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-v]');if(v){S.view=v.dataset.v;render();scrollTo(0,0);return}
+  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
+  const c=e.target.closest('[data-chat]');if(c){S.chat=c.dataset.chat;render();return}
+  if(e.target===$('modal'))closeM();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('home').onclick=()=>{S.view='browse';render()};
+$('lang').onclick=()=>{lang=lang==='ka'?'en':'ka';try{localStorage.setItem('gacvale-lang',lang)}catch(e){}render()};
+$('acct').onclick=async()=>{if(S.user){await sb.auth.signOut()}else authBox()};
+$('q').oninput=e=>{S.q=e.target.value;$('view').innerHTML=vBrowse()};
+$('fcat').onchange=e=>{S.fcat=e.target.value;loadItems()};
+$('fcity').onchange=e=>{S.fcity=e.target.value;loadItems()};
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='f-img'||!e.target.files[0])return;
+  try{photo=await resize(e.target.files[0]);$('prev').innerHTML=`<img src="${URL.createObjectURL(photo)}" alt="" style="max-width:200px;border-radius:12px">`}catch(err){photo=null;$('ferr').textContent=fail(err)}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(f.id==='authf'){
+    const mode=$('asub').dataset.mode,email=$('a-email').value.trim(),password=$('a-pass').value;
+    $('asub').disabled=true;$('aerr').textContent='';
+    const r=mode==='signup'
+      ?await sb.auth.signUp({email,password,options:{data:{name:$('a-name').value.trim()},emailRedirectTo:location.origin+location.pathname}})
+      :await sb.auth.signInWithPassword({email,password});
+    $('asub').disabled=false;
+    if(r.error){$('aerr').textContent=fail(r.error);return}
+    if(mode==='signup'&&!r.data.session){$('aerr').className='ok';$('aerr').textContent=t('checkmail');return}
+    closeM();
+  }
+  if(f.id==='addf'){
+    const title=$('f-title').value.trim();if(!title){$('ferr').textContent=t('need');return}
+    $('fsave').disabled=true;$('ferr').textContent='';
+    let img=null;
+    if(photo){
+      const path=`${me()}/${crypto.randomUUID()}.jpg`;
+      const up=await sb.storage.from('items').upload(path,photo,{contentType:'image/jpeg'});
+      if(up.error){$('ferr').textContent=fail(up.error);$('fsave').disabled=false;return}
+      img=sb.storage.from('items').getPublicUrl(path).data.publicUrl;
+    }
+    const {error}=await sb.from('items').insert({title,descr:$('f-desc').value.trim(),cat:$('f-cat').value,city:$('f-city').value,want:$('f-want').value.trim(),img});
+    if(error){$('ferr').textContent=fail(error);$('fsave').disabled=false;return}
+    photo=null;await loadMine();S.view='mine';render();loadItems();
+  }
+  if(f.id==='sendf'){
+    const inp=$('mtext'),v=inp.value.trim();if(!v)return;
+    inp.value='';
+    const {data,error}=await sb.from('messages').insert({chat_id:S.chat,text:v}).select().single();
+    if(error){inp.value=v;alert(fail(error));return}
+    if(!S.msgs.some(x=>x.id===data.id))S.msgs.push(data);
+    render();$('mtext')?.focus();
+  }
+});
+
+let lastUid;
+sb.auth.onAuthStateChange((ev,session)=>{
+  const u=session?.user||null;
+  if((u?.id||null)===lastUid)return;
+  lastUid=u?.id||null;
+  setTimeout(()=>onUser(u),0);
+});
+chrome();loadItems();
+}
+</script>
+</body>
+</html>
