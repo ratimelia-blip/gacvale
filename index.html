@@ -183,7 +183,8 @@ let theme='light';try{theme=localStorage.getItem('gacvale-theme')||(matchMedia('
 document.documentElement.dataset.theme=theme;
 const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fsub:'',fcity:'',addC:'',addS:''};
 let CATS=[];
-const ICONS={all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',electronics:'M5 4h14v11H5zM9 20h6M12 15v5',clothes:'M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.8 1.8-2.2 3-4 3S8.8 4.8 8 3Z',home:'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',kids:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 11h.01M15 11h.01M9.5 15c1.5 1.3 3.5 1.3 5 0M7 6.5 5.5 4.5M17 6.5l1.5-2',sport:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5 6.5c3 2 4 7 2.5 12M19 6.5c-3 2-4 7-2.5 12',hobby:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13',beauty:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z',auto:'M3 16v-3l2.5-5h13L21 13v3H3ZM7 16v2M17 16v2M3 13h18',pets:'M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.5 2 2.5 2 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c1 0 2.5-.5 2.5-2 0-2-2.5-5.5-5.5-5.5ZM5 10.5a1.5 2 0 1 0 0 .1M19 10.5a1.5 2 0 1 0 0 .1M9 6a1.5 2 0 1 0 0 .1M15 6a1.5 2 0 1 0 0 .1',other:'M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8'};
+const ICONS={all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',electronics:'M5 4h14v11H5zM9 20h6M12 15v5',clothes:'M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.8 1.8-2.2 3-4 3S8.8 4.8 8 3Z',home:'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',kids:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 11h.01M15 11h.01M9.5 15c1.5 1.3 3.5 1.3 5 0M7 6.5 5.5 4.5M17 6.5l1.5-2',sport:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5 6.5c3 2 4 7 2.5 12M19 6.5c-3 2-4 7-2.5 12',hobby:'M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',beauty:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z',auto:'M3 16v-3l2.5-5h13L21 13v3H3ZM7 16v2M17 16v2M3 13h18',pets:'M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.5 2 2.5 2 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c1 0 2.5-.5 2.5-2 0-2-2.5-5.5-5.5-5.5ZM5 10.5a1.5 2 0 1 0 0 .1M19 10.5a1.5 2 0 1 0 0 .1M9 6a1.5 2 0 1 0 0 .1M15 6a1.5 2 0 1 0 0 .1',phones:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2',appliances:'M6 2h12v20H6zM6 9h12M9 5.5h.01M9 13v4',furniture:'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v3M19 17v3',diy:'M14 4l6 6-3 3-6-6 3-3ZM11 7 3 15v6h6l8-8',health:'M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11ZM9 11h6M12 8v6',hunting:'M3 12c3-5 9-6 14-3l4-3v12l-4-3c-5 3-11 2-14-3ZM14 11h.01',music:'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',antiques:'M8 21h8M10 17h4M9 17c-2-1-3-3-3-6V4h12v7c0 3-1 5-3 6M6 7H4a2 2 0 0 0 2 4M18 7h2a2 2 0 0 1-2 4',art:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8ZM7.5 11h.01M10 7h.01M15 7h.01',books:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13',business:'M3 7h18v13H3zM8 7V4h8v3M3 13h18',agri:'M12 21V10M12 10c0-4 3-7 7-7 0 4-3 7-7 7ZM12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5ZM6 21h12',holiday:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9',
+other:'M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8'};
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k]||ICONS.other}"/></svg>`;
 const catName=k=>{const c=CATS.find(c=>c.key===k);return c?c[lang]:''};
 const mains=()=>CATS.filter(c=>!c.parent);
@@ -364,27 +365,35 @@ function openItem(id){
 function closeM(){$('modal').classList.remove('open')}
 
 function catPicker(mode,cur,onPick){
-  let active=cur.c||mains()[0]?.key,drill=!!cur.c;
+  let active=cur.c||mains()[0]?.key;
   const hover=matchMedia('(hover:hover) and (min-width:701px)').matches;
-  const draw=()=>{
+  const sh=$('sheet');
+  sh.className='sheet catsheet'+(cur.c?' drill':'');
+  sh.innerHTML=`<div class="cl"><div class="ch"><h3>${t('categories')}</h3><button class="x" data-x aria-label="close">✕</button></div>
+    ${mode==='filter'?`<button class="ci${!cur.c?' on':''}" data-pick="|">${icon('all')}<span>${t('allcat2')}</span></button>`:''}
+    ${mains().map(c=>`<button class="ci${c.key===cur.c?' on':''}" data-main="${esc(c.key)}">${icon(c.key)}<span>${esc(c[lang])}</span><i>›</i></button>`).join('')}</div>
+   <div class="cr" id="catR"></div>`;
+  const pick=b=>{const [c,s]=b.dataset.pick.split('|');closeM();onPick(c||'',s||'')};
+  const right=()=>{
     const m=CATS.find(c=>c.key===active),subs=subsOf(active);
-    $('sheet').className='sheet catsheet'+(drill?' drill':'');
-    $('sheet').innerHTML=`<div class="cl"><div class="ch"><h3>${t('categories')}</h3><button class="x" data-x aria-label="close">✕</button></div>
-      ${mode==='filter'?`<button class="ci${!cur.c?' on':''}" data-pick="|">${icon('all')}<span>${t('allcat2')}</span></button>`:''}
-      ${mains().map(c=>`<button class="ci${c.key===active?' act':''}${c.key===cur.c?' on':''}" data-main="${esc(c.key)}">${icon(c.key)}<span>${esc(c[lang])}</span><i>›</i></button>`).join('')}</div>
-     <div class="cr"><div class="ch"><button class="sec back2" data-back aria-label="back">←</button><h3>${esc(m?.[lang]||'')}</h3><button class="x" data-x aria-label="close">✕</button></div>
+    if(hover)sh.querySelectorAll('[data-main]').forEach(b=>b.classList.toggle('act',b.dataset.main===active));
+    const r=$('catR');
+    r.innerHTML=`<div class="ch"><button class="sec back2" data-back aria-label="back">←</button><h3>${esc(m?.[lang]||'')}</h3><button class="x" data-x aria-label="close">✕</button></div>
       <div class="subs">${mode==='filter'||!subs.length?`<button class="si all${cur.c===active&&!cur.s?' on':''}" data-pick="${esc(active)}|">${mode==='filter'&&subs.length?t('allin'):esc(m?.[lang]||'')}</button>`:''}
-      ${subs.map(x=>`<button class="si${cur.s===x.key?' on':''}" data-pick="${esc(active)}|${esc(x.key)}">${esc(x[lang])}</button>`).join('')}</div></div>`;
-    const sh=$('sheet');
-    sh.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeM);
-    sh.querySelector('[data-back]').onclick=()=>{drill=false;draw()};
-    sh.querySelectorAll('[data-main]').forEach(b=>{
-      b.onclick=()=>{active=b.dataset.main;drill=true;draw()};
-      if(hover)b.onmouseenter=()=>{if(active!==b.dataset.main){active=b.dataset.main;draw()}};
-    });
-    sh.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const [c,s]=b.dataset.pick.split('|');closeM();onPick(c||'',s||'')});
+      ${subs.map(x=>`<button class="si${cur.s===x.key?' on':''}" data-pick="${esc(active)}|${esc(x.key)}">${esc(x[lang])}</button>`).join('')}</div>`;
+    r.scrollTop=0;
+    r.querySelector('[data-back]').onclick=()=>sh.classList.remove('drill');
+    r.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeM);
+    r.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b));
   };
-  draw();$('modal').classList.add('open');
+  sh.querySelectorAll('.cl [data-x]').forEach(b=>b.onclick=closeM);
+  sh.querySelectorAll('.cl [data-pick]').forEach(b=>b.onclick=()=>pick(b));
+  sh.querySelectorAll('[data-main]').forEach(b=>{
+    b.onclick=()=>{active=b.dataset.main;right();sh.classList.add('drill')};
+    if(hover)b.onmouseenter=()=>{if(active!==b.dataset.main){active=b.dataset.main;right()}};
+  });
+  right();$('modal').classList.add('open');
+  sh.querySelector('.ci.on')?.scrollIntoView({block:'nearest'});
 }
 
 function authBox(mode='login'){
