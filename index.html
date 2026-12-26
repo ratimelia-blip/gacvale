@@ -105,6 +105,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px}
 .msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:55vh;background:var(--bg)}
 .m{max-width:78%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
 .m.me{align-self:flex-end;background:var(--lake);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
+.send input.bad{border-color:#b83a3a}
 .m small{display:block;font-size:12px;opacity:.7}
 .mimg{display:block;max-width:min(240px,100%);max-height:260px;border-radius:10px;margin-bottom:6px;object-fit:cover}
 .fbtn{background:#f8fbfb;color:#12292d;border-radius:12px;text-align:start;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 32px 0 14px;min-height:46px;position:relative}
@@ -181,10 +182,10 @@ const SB_KEY='sb_publishable_DvBk-C4FklrPLRMbWWzoXQ_KRVly1AX';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 
 const T={
-ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',cond:'მდგომარეობა',cnew:'ახალი',cused:'მეორადი',categories:'კატეგორიები',allcat2:'ყველა კატეგორია',allin:'ყველა ამ კატეგორიაში',pickcat:'აირჩიე კატეგორია',needcat:'აირჩიე კატეგორია.',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
+ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',cancel:'გაუქმება',edit:'რედაქტირება',editt:'ნივთის რედაქტირება',saved:'შენახვა',keepimg:'ახალი ფოტო თუ არ აირჩიე, ძველი დარჩება.',sendfail:'ვერ გაიგზავნა: ',relogin:'სესია ამოიწურა — თავიდან შედი.',cond:'მდგომარეობა',cnew:'ახალი',cused:'მეორადი',categories:'კატეგორიები',allcat2:'ყველა კატეგორია',allin:'ყველა ამ კატეგორიაში',pickcat:'აირჩიე კატეგორია',needcat:'აირჩიე კატეგორია.',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
 
 cities:{tbilisi:'თბილისი',batumi:'ბათუმი',kutaisi:'ქუთაისი',poti:'ფოთი',rustavi:'რუსთავი',other:'სხვა'}},
-en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',cond:'Condition',cnew:'New',cused:'Used',categories:'Categories',allcat2:'All categories',allin:'Everything in this category',pickcat:'Choose a category',needcat:'Please choose a category.',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
+en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',cancel:'Cancel',edit:'Edit',editt:'Edit item',saved:'Save',keepimg:'If you don\'t pick a new photo, the current one stays.',sendfail:'Not sent: ',relogin:'Your session expired — please log in again.',cond:'Condition',cnew:'New',cused:'Used',categories:'Categories',allcat2:'All categories',allin:'Everything in this category',pickcat:'Choose a category',needcat:'Please choose a category.',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
 
 cities:{tbilisi:'Tbilisi',batumi:'Batumi',kutaisi:'Kutaisi',poti:'Poti',rustavi:'Rustavi',other:'Other'}}};
 const COLORS=['#2a7461','#2c5a60','#7db5ad','#1c3338','#33856f','#c98a1a'];
@@ -192,7 +193,7 @@ const COLORS=['#2a7461','#2c5a60','#7db5ad','#1c3338','#33856f','#c98a1a'];
 let lang='ka';try{lang=localStorage.getItem('gacvale-lang')||'ka'}catch(e){}
 let theme='light';try{theme=localStorage.getItem('gacvale-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
 document.documentElement.dataset.theme=theme;
-const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fsub:'',fcity:'',addC:'',addS:''};
+const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,extra:[],edit:null,q:'',fcat:'',fsub:'',fcity:'',addC:'',addS:''};
 let CATS=[];
 const ICONS={"all": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "phones": "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2", "electronics": "M5 5h14a1 1 0 0 1 1 1v9H4V6a1 1 0 0 1 1-1ZM2 19h20l-2-4H4Z", "appliances": "M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM5 7h14M8 4.5h.01M11 4.5h.01M12 18a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z", "home": "M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6", "furniture": "M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 13a2 2 0 0 1 4 0v1h12v-1a2 2 0 0 1 4 0v4H2ZM5 17v3M19 17v3", "diy": "M15 12 6.6 20.4a1.4 1.4 0 0 1-2-2L13 10M17 15l4-4M21.5 11.5 19.6 9.6A2 2 0 0 1 19 8.2V7l-2.3-2.3A6 6 0 0 0 12.5 3H9l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9", "clothes": "M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.8 1.8-2.2 3-4 3S8.8 4.8 8 3Z", "kids": "M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5S14.6 8 13.5 8c-.8 0-1.5-.4-1.5-1", "beauty": "M9 9V4l6-2v7M8 9h8v12H8zM8 14h8", "health": "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7ZM3.5 12H9l1-2 2 4.5 2-6 1.5 3.5h5", "sport": "M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11", "hunting": "M3.5 21 12 4l8.5 17M8.5 21 12 14l3.5 7M2 21h20", "music": "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z", "antiques": "M9 3h6M10 3v3C7 7.5 6 10 6 13c0 4 2.5 8 6 8s6-4 6-8c0-3-1-5.5-4-7V3M6.5 11h11", "art": "M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8ZM7.5 11h.01M10 7h.01M15 7h.01", "books": "M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2ZM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z", "hobby": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01", "pets": "M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.5 2 2.5 2 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c1 0 2.5-.5 2.5-2 0-2-2.5-5.5-5.5-5.5ZM5 10.5h.01M19 10.5h.01M9 6.5h.01M15 6.5h.01", "auto": "M5 17h14M3 17v-4l2.5-5.5h13L21 13v4M7 17v2.5M17 17v2.5M3 13h18M7 15h.01M17 15h.01", "business": "M3 7h18v13H3zM8 7V4h8v3M3 13h18M11 13v2h2v-2", "agri": "M12 21V10M12 10c0-4 3-7 7-7 0 4-3 7-7 7ZM12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5ZM6 21h12", "holiday": "M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C10 5 6 5 6 7.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9", "other": "M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8"};
 const ICOL={"all": "#2a7461", "phones": "#2f6fdf", "electronics": "#4f5bd5", "appliances": "#0e8a9a", "home": "#2a7461", "furniture": "#a0633a", "diy": "#d9822b", "clothes": "#c2417a", "kids": "#d99a00", "beauty": "#d6539b", "health": "#d64545", "sport": "#1f9d55", "hunting": "#5b7f3a", "music": "#7a4fd0", "antiques": "#9a7b2f", "art": "#e0663a", "books": "#3d6fa8", "hobby": "#8a4fbf", "pets": "#b5651d", "auto": "#4a5560", "business": "#35607a", "agri": "#5a9a2a", "holiday": "#c43c3c", "other": "#6b7b80"};
@@ -236,16 +237,18 @@ function vBrowse(){
 function vMine(){return `<h2>${t('mine')}</h2>`+(S.mine.length?cards(S.mine):`<p class="empty">${t('noitems')}</p>`)}
 function vAdd(){
   if(!S.user)return `<p class="empty">${t('needlogin')}</p>`;
-  return `<h2>${t('addt')}</h2><form class="form" id="addf">
-  <label>${t('title')}<input id="f-title" maxlength="80" required></label>
-  <div class="fld"><span class="fl">${t('cond')}</span><div class="seg" role="radiogroup"><label><input type="radio" name="f-cond" id="f-cond-used" value="used" checked><span>${t('cused')}</span></label><label><input type="radio" name="f-cond" id="f-cond-new" value="new"><span>${t('cnew')}</span></label></div></div>
-  <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600"></textarea></label>
+  const E=S.edit?S.mine.find(i=>i.id===S.edit):null;
+  if(S.edit&&!E)S.edit=null;
+  return `<h2>${E?t('editt'):t('addt')}</h2><form class="form" id="addf">
+  <label>${t('title')}<input id="f-title" maxlength="80" required value="${esc(E?.title)}"></label>
+  <div class="fld"><span class="fl">${t('cond')}</span><div class="seg" role="radiogroup"><label><input type="radio" name="f-cond" id="f-cond-used" value="used"${E?.cond==='new'?'':' checked'}><span>${t('cused')}</span></label><label><input type="radio" name="f-cond" id="f-cond-new" value="new"${E?.cond==='new'?' checked':''}><span>${t('cnew')}</span></label></div></div>
+  <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600">${esc(E?.descr)}</textarea></label>
   <div class="row2"><label>${t('cat')}<button type="button" id="f-catb" class="fbtn2">${S.addC?esc(catLabel(S.addC,S.addS)):t('pickcat')}</button></label>
-  <label>${t('city')}<select id="f-city">${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
-  <label>${t('wantf')}<input id="f-want" maxlength="80"></label>
+  <label>${t('city')}<select id="f-city">${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}"${E?.city===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label>${t('wantf')}<input id="f-want" maxlength="80" value="${esc(E?.want)}"></label>
   <label>${t('photo')}<input id="f-img" type="file" accept="image/*"></label>
-  <div id="prev"></div><div class="err" id="ferr"></div>
-  <button class="pri" type="submit" id="fsave">${t('save')}</button></form>`;
+  <div id="prev">${E?.img?`<img src="${esc(E.img)}" alt="" style="max-width:200px;border-radius:12px"><div class="meta">${t('keepimg')}</div>`:''}</div><div class="err" id="ferr"></div>
+  <button class="pri" type="submit" id="fsave">${E?t('saved'):t('save')}</button>${E?`<button class="sec" type="button" data-v="mine">${t('cancel')}</button>`:''}</form>`;
 }
 function vChats(){
   if(!S.user)return `<p class="empty">${t('needlogin')}</p>`;
@@ -314,8 +317,8 @@ async function onUser(u){
 }
 
 function openItem(id){
-  const it=[...S.items,...S.mine].find(i=>i.id===id);
-  if(!it){sb.from('items').select('*,profiles(name)').eq('id',id).maybeSingle().then(({data})=>{if(data){S.items.push(data);openItem(id)}});return}
+  const it=[...S.items,...S.mine,...S.extra].find(i=>i.id===id);
+  if(!it){sb.from('items').select('*,profiles(name)').eq('id',id).maybeSingle().then(({data})=>{if(data&&!S.extra.some(x=>x.id===id)){S.extra.push(data);openItem(id)}});return}
   const own=it.owner===me(),my=S.mine.filter(i=>!i.done);
   const existing=S.chats.find(c=>c.item_id===id&&c.a===me());
   offerPhoto=null;
@@ -325,7 +328,7 @@ function openItem(id){
   <div class="meta"><span class="cond${it.cond==='new'?' new':''}">${it.cond==='new'?t('cnew'):t('cused')}</span> ${esc(catLabel(it.cat,it.sub))} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
   <p style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${esc(it.descr)}</p>
   <div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div>
-  ${own?`<div class="meta">${t('yours')}</div><button class="pri" id="done">${it.done?t('reopen'):t('markdone')}</button><button class="sec" id="del">${t('del')}</button>`:
+  ${own?`<div class="meta">${t('yours')}</div><button class="pri" id="edit">${t('edit')}</button><button class="sec" id="done">${it.done?t('reopen'):t('markdone')}</button><button class="sec" id="del">${t('del')}</button>`:
   it.done?(existing?`<button class="pri" id="gochat">${t('go')}</button>`:''):`<div class="offer">
    ${existing?`<div class="meta">${t('again')} <button class="sec" id="gochat" style="min-height:32px;font-size:13px;padding:0 10px">${t('go')}</button></div>`:''}
    <label>${t('offtxt')}<textarea id="offerText" rows="3" maxlength="800" placeholder="${t('offph')}"></textarea></label>
@@ -336,6 +339,7 @@ function openItem(id){
   <div class="err" id="merr"></div></div>`;
   $('modal').classList.add('open');
   $('close').onclick=closeM;
+  if($('edit'))$('edit').onclick=()=>{S.edit=id;S.addC=it.cat;S.addS=it.sub||'';photo=null;S.view='add';closeM();render();scrollTo(0,0)};
   if($('gochat'))$('gochat').onclick=()=>{S.chat=existing.id;S.view='chats';closeM();render()};
   if($('done'))$('done').onclick=async e=>{e.target.disabled=true;const {error}=await sb.from('items').update({done:!it.done}).eq('id',id);if(error){$('merr').textContent=fail(error);e.target.disabled=false;return}closeM();await loadMine();loadItems()};
   if($('del'))$('del').onclick=async e=>{
@@ -362,7 +366,10 @@ function openItem(id){
       if(up.error)return stop(fail(up.error));
       img=sb.storage.from('items').getPublicUrl(path).data.publicUrl;
     }
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)return stop(t('relogin'));
     let cid=existing?.id;
+    if(!cid){const {data:ex}=await sb.from('chats').select('id').eq('item_id',id).eq('a',me()).maybeSingle();cid=ex?.id}
     if(!cid){
       const {data:c,error}=await sb.from('chats').insert({item_id:id,b:it.owner}).select('id').single();
       if(error)return stop(fail(error));
@@ -423,11 +430,21 @@ function authBox(mode='login'){
   $('sheet').querySelectorAll('[data-mode]').forEach(b=>b.type==='button'&&(b.onclick=()=>authBox(b.dataset.mode)));
 }
 
-function resize(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.8)};im.src=u})}
+async function resize(file){
+  const MAX=1000;
+  try{
+    if(file.size<400e3)throw 0;
+    const bm=await createImageBitmap(file,{imageOrientation:'from-image',resizeWidth:MAX,resizeQuality:'medium'});
+    const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);bm.close?.();
+    return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.82));
+  }catch(e){
+    return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onerror=()=>no(new Error('image'));im.onload=()=>{const k=Math.min(1,MAX/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.82)};im.src=u});
+  }
+}
 let photo=null,offerPhoto=null;
 
 document.addEventListener('click',e=>{
-  const v=e.target.closest('[data-v]');if(v){S.view=v.dataset.v;render();scrollTo(0,0);return}
+  const v=e.target.closest('[data-v]');if(v){if(v.dataset.v==='add'||S.view==='add'){S.edit=null;S.addC='';S.addS='';photo=null}S.view=v.dataset.v;render();scrollTo(0,0);return}
   const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
   const c=e.target.closest('[data-chat]');if(c){S.chat=c.dataset.chat;render();return}
   if(e.target===$('modal'))closeM();
@@ -468,22 +485,25 @@ document.addEventListener('submit',async e=>{
     const title=$('f-title').value.trim();if(!title){$('ferr').textContent=t('need');return}
     if(!S.addC||(!S.addS&&subsOf(S.addC).length)){$('ferr').textContent=t('needcat');return}
     $('fsave').disabled=true;$('ferr').textContent='';
-    let img=null;
+    const E=S.edit?S.mine.find(i=>i.id===S.edit):null;
+    let img=E?.img||null;
     if(photo){
       const path=`${me()}/${crypto.randomUUID()}.jpg`;
       const up=await sb.storage.from('items').upload(path,photo,{contentType:'image/jpeg'});
       if(up.error){$('ferr').textContent=fail(up.error);$('fsave').disabled=false;return}
       img=sb.storage.from('items').getPublicUrl(path).data.publicUrl;
     }
-    const {error}=await sb.from('items').insert({title,descr:$('f-desc').value.trim(),cat:S.addC,sub:S.addS||null,cond:document.querySelector('input[name=f-cond]:checked')?.value||'used',city:$('f-city').value,want:$('f-want').value.trim(),img});
+    const row={title,descr:$('f-desc').value.trim(),cat:S.addC,sub:S.addS||null,cond:document.querySelector('input[name=f-cond]:checked')?.value||'used',city:$('f-city').value,want:$('f-want').value.trim(),img};
+    const {error}=E?await sb.from('items').update(row).eq('id',E.id):await sb.from('items').insert(row);
     if(error){$('ferr').textContent=fail(error);$('fsave').disabled=false;return}
-    photo=null;S.addC='';S.addS='';await loadMine();S.view='mine';render();loadItems();
+    if(E&&photo&&E.img&&E.img!==img){const old=E.img.split('/storage/v1/object/public/items/')[1];if(old)sb.storage.from('items').remove([decodeURIComponent(old)])}
+    photo=null;S.addC='';S.addS='';S.edit=null;await loadMine();S.view='mine';render();loadItems();
   }
   if(f.id==='sendf'){
     const inp=$('mtext'),v=inp.value.trim();if(!v)return;
     inp.value='';
     const {data,error}=await sb.from('messages').insert({chat_id:S.chat,text:v}).select().single();
-    if(error){inp.value=v;alert(fail(error));return}
+    if(error){inp.value=v;inp.placeholder=t('sendfail')+(error.message||'');inp.classList.add('bad');return}inp.classList.remove('bad');
     if(!S.msgs.some(x=>x.id===data.id))S.msgs.push(data);
     render();$('mtext')?.focus();
   }
