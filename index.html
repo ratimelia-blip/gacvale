@@ -90,9 +90,10 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px}
  .sheet.one{max-width:none}
  .sheet .pic{min-height:0;height:auto;aspect-ratio:16/10;max-height:38dvh}
  .sheet .b{padding:16px}.sheet h3{font-size:22px}
- .sheet{position:relative}.sheet:not(.one) .x{position:absolute;top:12px;right:12px;z-index:1;background:rgba(248,251,251,.9);color:#12292d}
+ .sheet{position:relative}.sheet:not(.one):not(.catsheet) .x{position:absolute;top:12px;right:12px;z-index:1;background:rgba(248,251,251,.9);color:#12292d}
 }
 @media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sheet.catsheet{grid-template-columns:minmax(0,1fr);height:88dvh;max-width:none}.catsheet.drill .cl,.catsheet:not(.drill) .cr{display:none}.cl{border:0}.cr{padding:12px}.catsheet .cl .x,.catsheet .back2{display:grid;place-items:center}.subs{grid-template-columns:minmax(0,1fr)}.si{min-height:50px}}
 
 .chat{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:16px;min-height:60vh}
 .threads{display:grid;gap:8px;align-content:start}
@@ -106,6 +107,22 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px}
 .m.me{align-self:flex-end;background:var(--lake);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
 .m small{display:block;font-size:12px;opacity:.7}
 .mimg{display:block;max-width:min(240px,100%);max-height:260px;border-radius:10px;margin-bottom:6px;object-fit:cover}
+.fbtn{background:#f8fbfb;color:#12292d;border-radius:12px;text-align:start;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 32px 0 14px;min-height:46px;position:relative}
+.fbtn::after,.fbtn2::after{content:'';position:absolute;right:14px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);opacity:.6}
+.fbtn2{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:start;font-weight:500;min-height:46px;padding:0 32px 0 14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fbtn2.set{color:var(--ink)}
+.catsheet{grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:900px;height:min(620px,90dvh)}
+.cl{border-right:1px solid var(--line);overflow:auto;padding:12px}
+.cr{overflow:auto;padding:12px 20px 20px}
+.ch{display:flex;align-items:center;gap:8px;padding:6px 4px 12px}.ch h3{font-size:20px;margin:0;flex:1}
+.ci{display:flex;align-items:center;gap:12px;width:100%;background:none;border-radius:12px;padding:6px 10px;text-align:start;font-weight:500;min-height:50px;color:var(--ink)}
+.ci svg{width:36px;height:36px;padding:7px;border-radius:10px;background:var(--tint);color:var(--lake);flex:none}
+.ci span{flex:1}.ci i{font-style:normal;color:var(--mut)}
+.ci:hover,.ci.act{background:var(--tint)}.ci.act svg{background:var(--lake);color:#fff}.ci.on span{color:var(--lake);font-weight:700}
+:root[data-theme=dark] .ci svg{color:#5cc2a8}:root[data-theme=dark] .ci.act svg{color:#fff}:root[data-theme=dark] .ci.on span{color:#5cc2a8}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.si{background:var(--bg);border:1px solid var(--line);border-radius:12px;text-align:start;font-weight:500;padding:10px 14px;color:var(--ink)}
+.si:hover{border-color:var(--lake)}.si.on{background:var(--lake);color:#fff;border-color:var(--lake)}.si.all{font-weight:700}
+.cl .x,.back2{display:none}.back2{width:40px;min-height:40px;padding:0}
 .offer{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.offer label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .back{display:none;min-height:36px;width:36px;padding:0}
@@ -136,7 +153,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px}
     <p id="sub">ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.</p>
     <div class="filters">
       <input id="q" type="search" placeholder="ძებნა..." autocomplete="off">
-      <select id="fcat"></select>
+      <button id="fcatb" class="fbtn" type="button"></button>
       <select id="fcity"></select>
     </div>
   </div>
@@ -153,18 +170,25 @@ const SB_KEY='sb_publishable_DvBk-C4FklrPLRMbWWzoXQ_KRVly1AX';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 
 const T={
-ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
-cats:{books:'წიგნები',clothes:'ტანსაცმელი',shoes:'ფეხსაცმელი',bags:'ჩანთები და აქსესუარები',phones:'ტელეფონები და პლანშეტები',electronics:'ელექტრონიკა',appliances:'საოჯახო ტექნიკა',furniture:'ავეჯი',home:'სახლი და დეკორი',garden:'ბაღი და ხელსაწყოები',kids:'ბავშვები',toys:'სათამაშოები და თამაშები',sport:'სპორტი',music:'მუსიკალური ინსტრუმენტები',beauty:'სილამაზე და მოვლა',auto:'ავტონაწილები',pets:'ცხოველებისთვის',hobby:'ჰობი და კოლექცია',other:'სხვა'},
+ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',categories:'კატეგორიები',allcat2:'ყველა კატეგორია',allin:'ყველა ამ კატეგორიაში',pickcat:'აირჩიე კატეგორია',needcat:'აირჩიე კატეგორია.',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
+
 cities:{tbilisi:'თბილისი',batumi:'ბათუმი',kutaisi:'ქუთაისი',poti:'ფოთი',rustavi:'რუსთავი',other:'სხვა'}},
-en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
-cats:{books:'Books',clothes:'Clothes',shoes:'Shoes',bags:'Bags & accessories',phones:'Phones & tablets',electronics:'Electronics',appliances:'Home appliances',furniture:'Furniture',home:'Home & decor',garden:'Garden & tools',kids:'Kids',toys:'Toys & games',sport:'Sport',music:'Musical instruments',beauty:'Beauty & care',auto:'Auto parts',pets:'Pets',hobby:'Hobby & collectibles',other:'Other'},
+en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',categories:'Categories',allcat2:'All categories',allin:'Everything in this category',pickcat:'Choose a category',needcat:'Please choose a category.',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
+
 cities:{tbilisi:'Tbilisi',batumi:'Batumi',kutaisi:'Kutaisi',poti:'Poti',rustavi:'Rustavi',other:'Other'}}};
 const COLORS=['#2a7461','#2c5a60','#7db5ad','#1c3338','#33856f','#c98a1a'];
 
 let lang='ka';try{lang=localStorage.getItem('gacvale-lang')||'ka'}catch(e){}
 let theme='light';try{theme=localStorage.getItem('gacvale-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
 document.documentElement.dataset.theme=theme;
-const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fcity:''};
+const S={view:'browse',user:null,items:[],mine:[],chats:[],msgs:[],reads:{},chat:null,q:'',fcat:'',fsub:'',fcity:'',addC:'',addS:''};
+let CATS=[];
+const ICONS={all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',electronics:'M5 4h14v11H5zM9 20h6M12 15v5',clothes:'M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.8 1.8-2.2 3-4 3S8.8 4.8 8 3Z',home:'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',kids:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9 11h.01M15 11h.01M9.5 15c1.5 1.3 3.5 1.3 5 0M7 6.5 5.5 4.5M17 6.5l1.5-2',sport:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5 6.5c3 2 4 7 2.5 12M19 6.5c-3 2-4 7-2.5 12',hobby:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13',beauty:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z',auto:'M3 16v-3l2.5-5h13L21 13v3H3ZM7 16v2M17 16v2M3 13h18',pets:'M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.5 2 2.5 2 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c1 0 2.5-.5 2.5-2 0-2-2.5-5.5-5.5-5.5ZM5 10.5a1.5 2 0 1 0 0 .1M19 10.5a1.5 2 0 1 0 0 .1M9 6a1.5 2 0 1 0 0 .1M15 6a1.5 2 0 1 0 0 .1',other:'M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k]||ICONS.other}"/></svg>`;
+const catName=k=>{const c=CATS.find(c=>c.key===k);return c?c[lang]:''};
+const mains=()=>CATS.filter(c=>!c.parent);
+const subsOf=k=>CATS.filter(c=>c.parent===k);
+const catLabel=(c,s)=>c?catName(c)+(s?' › '+catName(s):''):'';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>T[lang][k];
@@ -181,9 +205,9 @@ function chrome(){
   document.documentElement.lang=lang;
   for(const k of['brand','h1','sub'])$(k).textContent=t(k);
   $('q').placeholder=t('q');$('lang').textContent=lang==='ka'?'EN':'KA';
-  $('fcat').innerHTML=`<option value="">${t('allcat')}</option>`+Object.entries(t('cats')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('fcatb').textContent=S.fcat?catLabel(S.fcat,S.fsub):t('allcat');
   $('fcity').innerHTML=`<option value="">${t('allcity')}</option>`+Object.entries(t('cities')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  $('fcat').value=S.fcat;$('fcity').value=S.fcity;
+  $('fcity').value=S.fcity;
   $('acct').textContent=S.user?t('logout'):t('login');
   const n=unread();
   $('nav').innerHTML=[['browse',t('browse')],['add',t('add')],['chats',t('chats')+(n?`<span class="badge">${n}</span>`:'')],['mine',t('mine')]].map(([v,l])=>`<button data-v="${v}" class="${S.view===v?'on':''}">${l}</button>`).join('');
@@ -203,7 +227,7 @@ function vAdd(){
   return `<h2>${t('addt')}</h2><form class="form" id="addf">
   <label>${t('title')}<input id="f-title" maxlength="80" required></label>
   <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600"></textarea></label>
-  <div class="row2"><label>${t('cat')}<select id="f-cat">${Object.entries(t('cats')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  <div class="row2"><label>${t('cat')}<button type="button" id="f-catb" class="fbtn2">${S.addC?esc(catLabel(S.addC,S.addS)):t('pickcat')}</button></label>
   <label>${t('city')}<select id="f-city">${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
   <label>${t('wantf')}<input id="f-want" maxlength="80"></label>
   <label>${t('photo')}<input id="f-img" type="file" accept="image/*"></label>
@@ -234,7 +258,7 @@ function render(){
 
 async function loadItems(){
   let q=sb.from('items').select('*,profiles(name)').eq('done',false).order('created_at',{ascending:false}).limit(200);
-  if(S.fcat)q=q.eq('cat',S.fcat);if(S.fcity)q=q.eq('city',S.fcity);
+  if(S.fsub)q=q.eq('sub',S.fsub);else if(S.fcat)q=q.eq('cat',S.fcat);if(S.fcity)q=q.eq('city',S.fcity);
   const {data,error}=await q;
   if(error){$('view').innerHTML=`<p class="empty">${esc(fail(error))}</p>`;return}
   S.items=data;render();
@@ -285,7 +309,7 @@ function openItem(id){
   $('sheet').className='sheet';
   $('sheet').innerHTML=`${pic(it)}<div class="b"><button class="x" id="close" aria-label="close">✕</button><h3>${esc(it.title)}</h3>
   ${it.done?`<div><b style="color:#c98a1a">${t('exchanged')}</b></div>`:''}
-  <div class="meta">${t('cats')[it.cat]||''} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
+  <div class="meta">${esc(catLabel(it.cat,it.sub))} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
   <p style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${esc(it.descr)}</p>
   <div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div>
   ${own?`<div class="meta">${t('yours')}</div><button class="pri" id="done">${it.done?t('reopen'):t('markdone')}</button><button class="sec" id="del">${t('del')}</button>`:
@@ -339,6 +363,30 @@ function openItem(id){
 }
 function closeM(){$('modal').classList.remove('open')}
 
+function catPicker(mode,cur,onPick){
+  let active=cur.c||mains()[0]?.key,drill=!!cur.c;
+  const hover=matchMedia('(hover:hover) and (min-width:701px)').matches;
+  const draw=()=>{
+    const m=CATS.find(c=>c.key===active),subs=subsOf(active);
+    $('sheet').className='sheet catsheet'+(drill?' drill':'');
+    $('sheet').innerHTML=`<div class="cl"><div class="ch"><h3>${t('categories')}</h3><button class="x" data-x aria-label="close">✕</button></div>
+      ${mode==='filter'?`<button class="ci${!cur.c?' on':''}" data-pick="|">${icon('all')}<span>${t('allcat2')}</span></button>`:''}
+      ${mains().map(c=>`<button class="ci${c.key===active?' act':''}${c.key===cur.c?' on':''}" data-main="${esc(c.key)}">${icon(c.key)}<span>${esc(c[lang])}</span><i>›</i></button>`).join('')}</div>
+     <div class="cr"><div class="ch"><button class="sec back2" data-back aria-label="back">←</button><h3>${esc(m?.[lang]||'')}</h3><button class="x" data-x aria-label="close">✕</button></div>
+      <div class="subs">${mode==='filter'||!subs.length?`<button class="si all${cur.c===active&&!cur.s?' on':''}" data-pick="${esc(active)}|">${mode==='filter'&&subs.length?t('allin'):esc(m?.[lang]||'')}</button>`:''}
+      ${subs.map(x=>`<button class="si${cur.s===x.key?' on':''}" data-pick="${esc(active)}|${esc(x.key)}">${esc(x[lang])}</button>`).join('')}</div></div>`;
+    const sh=$('sheet');
+    sh.querySelectorAll('[data-x]').forEach(b=>b.onclick=closeM);
+    sh.querySelector('[data-back]').onclick=()=>{drill=false;draw()};
+    sh.querySelectorAll('[data-main]').forEach(b=>{
+      b.onclick=()=>{active=b.dataset.main;drill=true;draw()};
+      if(hover)b.onmouseenter=()=>{if(active!==b.dataset.main){active=b.dataset.main;draw()}};
+    });
+    sh.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const [c,s]=b.dataset.pick.split('|');closeM();onPick(c||'',s||'')});
+  };
+  draw();$('modal').classList.add('open');
+}
+
 function authBox(mode='login'){
   $('sheet').className='sheet one';
   $('sheet').innerHTML=`<div class="b"><button class="x" id="close" aria-label="close">✕</button>
@@ -364,12 +412,13 @@ document.addEventListener('click',e=>{
   if(e.target===$('modal'))closeM();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.addEventListener('click',e=>{if(e.target.id==='f-catb')catPicker('add',{c:S.addC,s:S.addS},(c,s)=>{S.addC=c;S.addS=s;$('f-catb').textContent=catLabel(c,s);$('f-catb').classList.add('set')})});
 $('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('gacvale-theme',theme)}catch(e){}};
 $('home').onclick=()=>{S.view='browse';render()};
 $('lang').onclick=()=>{lang=lang==='ka'?'en':'ka';try{localStorage.setItem('gacvale-lang',lang)}catch(e){}render()};
 $('acct').onclick=async()=>{if(S.user){await sb.auth.signOut()}else authBox()};
 $('q').oninput=e=>{S.q=e.target.value;$('view').innerHTML=vBrowse()};
-$('fcat').onchange=e=>{S.fcat=e.target.value;loadItems()};
+$('fcatb').onclick=()=>catPicker('filter',{c:S.fcat,s:S.fsub},(c,s)=>{S.fcat=c;S.fsub=s;chrome();loadItems()});
 $('fcity').onchange=e=>{S.fcity=e.target.value;loadItems()};
 document.addEventListener('change',async e=>{
   if(e.target.id==='offerImg'){
@@ -396,6 +445,7 @@ document.addEventListener('submit',async e=>{
   }
   if(f.id==='addf'){
     const title=$('f-title').value.trim();if(!title){$('ferr').textContent=t('need');return}
+    if(!S.addC||(!S.addS&&subsOf(S.addC).length)){$('ferr').textContent=t('needcat');return}
     $('fsave').disabled=true;$('ferr').textContent='';
     let img=null;
     if(photo){
@@ -404,9 +454,9 @@ document.addEventListener('submit',async e=>{
       if(up.error){$('ferr').textContent=fail(up.error);$('fsave').disabled=false;return}
       img=sb.storage.from('items').getPublicUrl(path).data.publicUrl;
     }
-    const {error}=await sb.from('items').insert({title,descr:$('f-desc').value.trim(),cat:$('f-cat').value,city:$('f-city').value,want:$('f-want').value.trim(),img});
+    const {error}=await sb.from('items').insert({title,descr:$('f-desc').value.trim(),cat:S.addC,sub:S.addS||null,city:$('f-city').value,want:$('f-want').value.trim(),img});
     if(error){$('ferr').textContent=fail(error);$('fsave').disabled=false;return}
-    photo=null;await loadMine();S.view='mine';render();loadItems();
+    photo=null;S.addC='';S.addS='';await loadMine();S.view='mine';render();loadItems();
   }
   if(f.id==='sendf'){
     const inp=$('mtext'),v=inp.value.trim();if(!v)return;
@@ -425,7 +475,8 @@ sb.auth.onAuthStateChange((ev,session)=>{
   lastUid=u?.id||null;
   setTimeout(()=>onUser(u),0);
 });
-chrome();loadItems();
+async function loadCats(){const {data,error}=await sb.from('categories').select('key,parent,ka,en,sort').order('sort');if(error)console.error(error);CATS=data||[]}
+chrome();loadCats().then(()=>{chrome();loadItems()});
 }
 </script>
 </body>
