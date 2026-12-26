@@ -135,6 +135,14 @@ body:has(.modal.open){overflow:hidden}.cl,.cr,.sheet,.msgs,.modal{overscroll-beh
 .cond{justify-self:start;display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 8px;border-radius:99px;background:var(--tint);color:var(--mut)}
 .cond.new{background:color-mix(in srgb,var(--sun) 25%,transparent);color:#8a5a00}
 :root[data-theme=dark] .cond.new{color:#f5c76a}
+.tgl{display:flex!important;align-items:flex-start;gap:12px;cursor:pointer;font-weight:400!important}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px}
+.tgl .sw{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s;margin-top:2px}
+.tgl .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.tgl input:checked+.sw{background:var(--lake)}.tgl input:checked+.sw::after{transform:translateX(18px)}
+.tgl input:focus-visible+.sw{outline:3px solid var(--sun);outline-offset:2px}
+.tgl b{display:block;font-weight:600;font-size:14px}.tgl small{display:block;color:var(--mut);font-size:13px}
+.want .or{font-weight:400;color:var(--mut)}
 .offer{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}.offer label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .back{display:none;min-height:36px;width:36px;padding:0}
@@ -182,10 +190,10 @@ const SB_KEY='sb_publishable_DvBk-C4FklrPLRMbWWzoXQ_KRVly1AX';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 
 const T={
-ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',cancel:'გაუქმება',edit:'რედაქტირება',editt:'ნივთის რედაქტირება',saved:'შენახვა',keepimg:'ახალი ფოტო თუ არ აირჩიე, ძველი დარჩება.',sendfail:'ვერ გაიგზავნა: ',relogin:'სესია ამოიწურა — თავიდან შედი.',cond:'მდგომარეობა',cnew:'ახალი',cused:'მეორადი',categories:'კატეგორიები',allcat2:'ყველა კატეგორია',allin:'ყველა ამ კატეგორიაში',pickcat:'აირჩიე კატეგორია',needcat:'აირჩიე კატეგორია.',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
+ka:{brand:'გაცვალე',h1:'გაცვალე ის, რაც აღარ გჭირდება',sub:'ფული არ არის საჭირო — იპოვე ნივთი, მისწერე პატრონს და შესთავაზე გაცვლა.',q:'ძებნა...',browse:'ნივთები',add:'დამატება',chats:'ჩატები',mine:'ჩემი',allcat:'კატეგორია',allcity:'ქალაქი',wants:'სანაცვლოდ უნდა:',any:'ნებისმიერი შეთავაზება',owner:'პატრონი',offer:'შესთავაზე გაცვლა',yours:'ეს შენი ნივთია',markdone:'მონიშნე გაცვლილად',reopen:'ხელახლა გახსენი',del:'წაშლა',sure:'ნამდვილად წავშალო?',exchanged:'გაცვლილია',none:'ვერაფერი მოიძებნა.',addt:'ახალი ნივთი',title:'სახელი',desc:'აღწერა',cat:'კატეგორია',city:'ქალაქი',wantf:'რას ელოდები სანაცვლოდ?',photo:'ფოტო',save:'გამოქვეყნება',need:'სახელი აუცილებელია.',nochat:'ჯერ ჩატი არ გაქვს. იპოვე ნივთი და მისწერე პატრონს.',pick:'აირჩიე ჩატი',msg:'შეტყობინება...',send:'გაგზავნა',myitem:'შესთავაზე შენი ნივთი (არასავალდებულო)',noitem:'— არ ვთავაზობ —',hello:'გამარჯობა! მაინტერესებს „{t}“.',offerm:'სანაცვლოდ გთავაზობ: „{t}“.',noitems:'ჯერ ნივთი არ დაგიმატებია.',login:'შესვლა',logout:'გასვლა',signup:'რეგისტრაცია',name:'სახელი',email:'ელფოსტა',pass:'პაროლი (მინ. 6 სიმბოლო)',needlogin:'ამისთვის საჭიროა შესვლა.',checkmail:'შეამოწმე ელფოსტა და დაადასტურე რეგისტრაცია.',fail:'შეცდომა: ',loading:'იტვირთება...',go:'ჩატის გახსნა',openoff:'სხვა შეთავაზებებსაც განვიხილავ',openhint:'სხვებს შეეძლებათ შემოგთავაზონ ნებისმიერი ნივთი.',orother:'ან სხვა შეთავაზება',wantph:'მაგ.: ყურსასმენები (არასავალდებულო)',cancel:'გაუქმება',edit:'რედაქტირება',editt:'ნივთის რედაქტირება',saved:'შენახვა',keepimg:'ახალი ფოტო თუ არ აირჩიე, ძველი დარჩება.',sendfail:'ვერ გაიგზავნა: ',relogin:'სესია ამოიწურა — თავიდან შედი.',cond:'მდგომარეობა',cnew:'ახალი',cused:'მეორადი',categories:'კატეგორიები',allcat2:'ყველა კატეგორია',allin:'ყველა ამ კატეგორიაში',pickcat:'აირჩიე კატეგორია',needcat:'აირჩიე კატეგორია.',offtxt:'შენი შეთავაზება',offph:'მაგ.: გთავაზობ ჩემს ველოსიპედს, კარგ მდგომარეობაშია...',offimg:'ფოტო (არასავალდებულო)',again:'ამ ნივთზე უკვე გაქვს ჩატი — ახალი შეთავაზება იქ დაემატება.',
 
 cities:{tbilisi:'თბილისი',batumi:'ბათუმი',kutaisi:'ქუთაისი',poti:'ფოთი',rustavi:'რუსთავი',other:'სხვა'}},
-en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',cancel:'Cancel',edit:'Edit',editt:'Edit item',saved:'Save',keepimg:'If you don\'t pick a new photo, the current one stays.',sendfail:'Not sent: ',relogin:'Your session expired — please log in again.',cond:'Condition',cnew:'New',cused:'Used',categories:'Categories',allcat2:'All categories',allin:'Everything in this category',pickcat:'Choose a category',needcat:'Please choose a category.',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
+en:{brand:'Swap',h1:'Swap what you no longer need',sub:'No money needed — find an item, message the owner and offer a trade.',q:'Search...',browse:'Items',add:'Add',chats:'Chats',mine:'Mine',allcat:'Category',allcity:'City',wants:'Wants in return:',any:'Any offer',owner:'Owner',offer:'Offer a swap',yours:'This is your item',markdone:'Mark as swapped',reopen:'Reopen',del:'Delete',sure:'Really delete?',exchanged:'Swapped',none:'Nothing found.',addt:'New item',title:'Title',desc:'Description',cat:'Category',city:'City',wantf:'What do you want in return?',photo:'Photo',save:'Publish',need:'Title is required.',nochat:'No chats yet. Find an item and message its owner.',pick:'Pick a chat',msg:'Message...',send:'Send',myitem:'Offer one of your items (optional)',noitem:'— none —',hello:'Hi! I\'m interested in "{t}".',offerm:'I can offer "{t}" in return.',noitems:'You haven\'t added any items yet.',login:'Log in',logout:'Log out',signup:'Sign up',name:'Name',email:'Email',pass:'Password (min. 6 chars)',needlogin:'Please log in first.',checkmail:'Check your email to confirm your account.',fail:'Error: ',loading:'Loading...',go:'Open chat',openoff:'Open to other offers too',openhint:'Others can offer you anything.',orother:'or other offers',wantph:'e.g. headphones (optional)',cancel:'Cancel',edit:'Edit',editt:'Edit item',saved:'Save',keepimg:'If you don\'t pick a new photo, the current one stays.',sendfail:'Not sent: ',relogin:'Your session expired — please log in again.',cond:'Condition',cnew:'New',cused:'Used',categories:'Categories',allcat2:'All categories',allin:'Everything in this category',pickcat:'Choose a category',needcat:'Please choose a category.',offtxt:'Your offer',offph:'e.g. I can offer my bike, in good condition...',offimg:'Photo (optional)',again:'You already have a chat about this item — the new offer will be added there.',
 
 cities:{tbilisi:'Tbilisi',batumi:'Batumi',kutaisi:'Kutaisi',poti:'Poti',rustavi:'Rustavi',other:'Other'}}};
 const COLORS=['#2a7461','#2c5a60','#7db5ad','#1c3338','#33856f','#c98a1a'];
@@ -201,6 +209,7 @@ const icon=k=>`<svg style="--c:${ICOL[k]||ICOL.other}" viewBox="0 0 24 24" fill=
 const catName=k=>{const c=CATS.find(c=>c.key===k);return c?c[lang]:''};
 const mains=()=>CATS.filter(c=>!c.parent);
 const subsOf=k=>CATS.filter(c=>c.parent===k);
+const wantTxt=it=>it.want?esc(it.want)+(it.open_offers?` <span class="or">${t('orother')}</span>`:''):t('any');
 const catLabel=(c,s)=>c?catName(c)+(s?' › '+catName(s):''):'';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,7 +237,7 @@ function chrome(){
 }
 function cards(list){
   if(!list.length)return `<p class="empty">${t('none')}</p>`;
-  return `<div class="grid">${list.map(it=>`<button class="card${it.done?' done':''}" data-l="${t('exchanged')}" data-open="${esc(it.id)}">${pic(it)}<div class="b"><span class="cond${it.cond==='new'?' new':''}">${it.cond==='new'?t('cnew'):t('cused')}</span><h3>${esc(it.title)}</h3><div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div><div class="meta">${t('cities')[it.city]||''} · ${esc(it.profiles?.name||'')} · ${ago(it.created_at)}</div></div></button>`).join('')}</div>`;
+  return `<div class="grid">${list.map(it=>`<button class="card${it.done?' done':''}" data-l="${t('exchanged')}" data-open="${esc(it.id)}">${pic(it)}<div class="b"><span class="cond${it.cond==='new'?' new':''}">${it.cond==='new'?t('cnew'):t('cused')}</span><h3>${esc(it.title)}</h3><div class="want">${t('wants')} <b>${wantTxt(it)}</b></div><div class="meta">${t('cities')[it.city]||''} · ${esc(it.profiles?.name||'')} · ${ago(it.created_at)}</div></div></button>`).join('')}</div>`;
 }
 function vBrowse(){
   const q=S.q.toLowerCase().trim();
@@ -245,7 +254,8 @@ function vAdd(){
   <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600">${esc(E?.descr)}</textarea></label>
   <div class="row2"><label>${t('cat')}<button type="button" id="f-catb" class="fbtn2">${S.addC?esc(catLabel(S.addC,S.addS)):t('pickcat')}</button></label>
   <label>${t('city')}<select id="f-city">${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}"${E?.city===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
-  <label>${t('wantf')}<input id="f-want" maxlength="80" value="${esc(E?.want)}"></label>
+  <label>${t('wantf')}<input id="f-want" maxlength="80" value="${esc(E?.want)}" placeholder="${t('wantph')}"></label>
+  <label class="tgl"><input type="checkbox" id="f-open"${E&&!E.open_offers?'':' checked'}><span class="sw"></span><span><b>${t('openoff')}</b><small>${t('openhint')}</small></span></label>
   <label>${t('photo')}<input id="f-img" type="file" accept="image/*"></label>
   <div id="prev">${E?.img?`<img src="${esc(E.img)}" alt="" style="max-width:200px;border-radius:12px"><div class="meta">${t('keepimg')}</div>`:''}</div><div class="err" id="ferr"></div>
   <button class="pri" type="submit" id="fsave">${E?t('saved'):t('save')}</button>${E?`<button class="sec" type="button" data-v="mine">${t('cancel')}</button>`:''}</form>`;
@@ -327,7 +337,7 @@ function openItem(id){
   ${it.done?`<div><b style="color:#c98a1a">${t('exchanged')}</b></div>`:''}
   <div class="meta"><span class="cond${it.cond==='new'?' new':''}">${it.cond==='new'?t('cnew'):t('cused')}</span> ${esc(catLabel(it.cat,it.sub))} · ${t('cities')[it.city]||''} · ${t('owner')}: ${esc(it.profiles?.name||'')}</div>
   <p style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${esc(it.descr)}</p>
-  <div class="want">${t('wants')} <b>${esc(it.want||t('any'))}</b></div>
+  <div class="want">${t('wants')} <b>${wantTxt(it)}</b></div>
   ${own?`<div class="meta">${t('yours')}</div><button class="pri" id="edit">${t('edit')}</button><button class="sec" id="done">${it.done?t('reopen'):t('markdone')}</button><button class="sec" id="del">${t('del')}</button>`:
   it.done?(existing?`<button class="pri" id="gochat">${t('go')}</button>`:''):`<div class="offer">
    ${existing?`<div class="meta">${t('again')} <button class="sec" id="gochat" style="min-height:32px;font-size:13px;padding:0 10px">${t('go')}</button></div>`:''}
@@ -493,7 +503,7 @@ document.addEventListener('submit',async e=>{
       if(up.error){$('ferr').textContent=fail(up.error);$('fsave').disabled=false;return}
       img=sb.storage.from('items').getPublicUrl(path).data.publicUrl;
     }
-    const row={title,descr:$('f-desc').value.trim(),cat:S.addC,sub:S.addS||null,cond:document.querySelector('input[name=f-cond]:checked')?.value||'used',city:$('f-city').value,want:$('f-want').value.trim(),img};
+    const row={title,descr:$('f-desc').value.trim(),cat:S.addC,sub:S.addS||null,cond:document.querySelector('input[name=f-cond]:checked')?.value||'used',city:$('f-city').value,want:$('f-want').value.trim(),open_offers:$('f-want').value.trim()?$('f-open').checked:true,img};
     const {error}=E?await sb.from('items').update(row).eq('id',E.id):await sb.from('items').insert(row);
     if(error){$('ferr').textContent=fail(error);$('fsave').disabled=false;return}
     if(E&&photo&&E.img&&E.img!==img){const old=E.img.split('/storage/v1/object/public/items/')[1];if(old)sb.storage.from('items').remove([decodeURIComponent(old)])}
