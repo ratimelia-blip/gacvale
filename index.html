@@ -254,14 +254,14 @@ function vAdd(){
   const E=S.edit?S.mine.find(i=>i.id===S.edit):null;
   if(S.edit&&!E)S.edit=null;
   return `<h2>${E?t('editt'):t('addt')}</h2><form class="form" id="addf">
-  <label>${t('title')} <i class="req">*</i><input id="f-title" maxlength="80" required value="${esc(E?.title)}"></label>
+  <label><span>${t('title')} <i class="req">*</i></span><input id="f-title" maxlength="80" required value="${esc(E?.title)}"></label>
   <div class="fld"><span class="fl">${t('cond')}</span><div class="seg" role="radiogroup"><label><input type="radio" name="f-cond" id="f-cond-used" value="used"${E?.cond==='new'?'':' checked'}><span>${t('cused')}</span></label><label><input type="radio" name="f-cond" id="f-cond-new" value="new"${E?.cond==='new'?' checked':''}><span>${t('cnew')}</span></label></div></div>
   <label>${t('desc')}<textarea id="f-desc" rows="3" maxlength="600">${esc(E?.descr)}</textarea></label>
-  <div class="row2"><label>${t('cat')} <i class="req">*</i><button type="button" id="f-catb" class="fbtn2">${S.addC?esc(catLabel(S.addC,S.addS)):t('pickcat')}</button></label>
-  <label>${t('city')} <i class="req">*</i><select id="f-city"><option value="" disabled${E?'':' selected'}>${t('pickcity')}</option>${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}"${E?.city===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
-  <label>${t('wantf')}<input id="f-want" maxlength="80" value="${esc(E?.want)}" placeholder="${t('wantph')}"><small class="hint" id="f-wanth"${E?.want?' hidden':''}>${t('wanthint')}</small></label>
+  <div class="row2"><label><span>${t('cat')} <i class="req">*</i></span><button type="button" id="f-catb" class="fbtn2">${S.addC?esc(catLabel(S.addC,S.addS)):t('pickcat')}</button></label>
+  <label><span>${t('city')} <i class="req">*</i></span><select id="f-city"><option value="" disabled${E?'':' selected'}>${t('pickcity')}</option>${Object.entries(t('cities')).map(([k,v])=>`<option value="${k}"${E?.city===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
+  <label>${t('wantf')}<input id="f-want" maxlength="80" value="${esc(E?.want)}"><small class="hint" id="f-wanth"${E?.want?' hidden':''}>${t('wanthint')}</small></label>
   <label class="tgl" id="f-openw"${E?.want?'':' hidden'}><input type="checkbox" id="f-open"${E&&!E.open_offers?'':' checked'}><span class="sw"></span><span><b>${t('openoff')}</b><small>${t('openhint')}</small></span></label>
-  <label>${t('photo')} <i class="req">*</i><input id="f-img" type="file" accept="image/*"></label>
+  <label><span>${t('photo')} <i class="req">*</i></span><input id="f-img" type="file" accept="image/*"></label>
   <div id="prev">${E?.img?`<img src="${esc(E.img)}" alt="" style="max-width:200px;border-radius:12px"><div class="meta">${t('keepimg')}</div>`:''}</div><div class="err" id="ferr"></div>
   <button class="pri" type="submit" id="fsave">${E?t('saved'):t('save')}</button>${E?`<button class="sec" type="button" data-v="mine">${t('cancel')}</button>`:''}</form>`;
 }
